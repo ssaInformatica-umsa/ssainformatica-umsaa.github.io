@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscripciones — S.S.A.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --border: #d0d7de;
+    --text: #1a1e27;
+    --muted: #6b7280;
+    --teal: #2196a0;
+    --brown: #5d4037;
+    --brown-dark: #3e2723;
+    --green: #388e3c;
+    --orange: #f57c00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Navbar */
+  nav {
+    background: #1a3a5c;
+    border-bottom: 1px solid #0f2540;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 0.25rem; flex: 1; }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+  .nav-menu-wrap { position: relative; margin-left: auto; }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .nav-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    min-width: 220px;
+    z-index: 200;
+    overflow: hidden;
+    animation: fadeDown 0.15s ease;
+  }
+  .nav-dropdown.open { display: block; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-username {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a56db;
+    background: #f0f4ff;
+    cursor: default;
+    user-select: none;
+  }
+
+  .nav-dropdown a {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1a1e27;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .nav-dropdown a:hover { background: #f4f6f8; }
+  .nav-divider { height: 1px; background: #e8ecf0; }
+
+  /* Main */
+  main {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Info box */
+  .info-box {
+    background: #dff0f5;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    animation: slideUp 0.4s ease both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .info-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .info-box p {
+    font-size: 0.88rem;
+    color: #2d5a62;
+    line-height: 1.6;
+  }
+
+  .info-box p strong { font-weight: 700; }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: slideUp 0.4s ease 0.1s both;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  thead tr {
+    background: #e8f5e9;
+  }
+
+  thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 1px solid #c8d8c8;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eef0f2;
+    transition: background 0.15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #fafbfc; }
+
+  td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    color: #333;
+  }
+
+  td.nro { color: #777; font-size: 0.82rem; width: 50px; }
+  td.nombre { font-weight: 600; }
+  td.gestion { color: #555; }
+  td.periodo { color: #555; }
+  td.acciones { white-space: nowrap; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    transition: all 0.15s;
+    margin-right: 0.3rem;
+  }
+
+  .btn-ingresar {
+    background: #6d4c41;
+    color: #fff;
+  }
+  .btn-ingresar:hover { background: #4e342e; }
+
+  .btn-cp {
+    background: #a5d6a7;
+    color: #1b5e20;
+  }
+  .btn-cp:hover { background: #81c784; }
+
+  .btn-horarios {
+    background: #e65100;
+    color: #fff;
+  }
+  .btn-horarios:hover { background: #bf360c; }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 0 0.75rem; gap: 0.5rem; }
+    .nav-links { display: none; }
+    main { margin: 1rem auto; padding: 0 0.75rem; }
+    .info-box { padding: 1rem; }
+    .table-wrap { overflow-x: auto; }
+    table { min-width: 580px; }
+    thead th, td { padding: 0.6rem 0.7rem; font-size: 0.8rem; }
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 500;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.2s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-header {
+    background: #4a90b8;
+    color: #fff;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .modal-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+  }
+  .modal-close:hover { opacity: 1; }
+
+  .modal-body { padding: 1.25rem; }
+
+  .modal-alert {
+    background: #fff3f3;
+    border: 1px solid #f5c6c6;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #c62828;
+  }
+
+  .modal-info {
+    margin-bottom: 1.2rem;
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: #333;
+  }
+
+  .modal-info .mat-nro { font-weight: 700; }
+  .modal-info .fecha-label { color: #1a56db; font-weight: 700; }
+  .modal-info .fecha-val-red { color: #c62828; font-weight: 700; }
+  .modal-info .hora-label { color: #1a56db; font-weight: 700; }
+  .modal-info .hora-val-red { color: #c62828; font-weight: 700; }
+
+  .modal-info-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .modal-table-wrap { overflow-x: auto; }
+
+  .modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    border: 1px solid #d0d7de;
+  }
+
+  .modal-table thead th {
+    background: #f5f5f5;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    color: #333;
+    border: 1px solid #d0d7de;
+    font-size: 0.82rem;
+  }
+
+  .modal-table tbody tr { border-bottom: 1px solid #e8ecf0; }
+  .modal-table tbody tr:hover { background: #fafafa; }
+
+  .modal-table td {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #e8ecf0;
+    color: #333;
+    vertical-align: middle;
+  }
+
+  .modal-table td.mt-num { color: #777; width: 40px; }
+  .modal-table td.mt-sigla { font-weight: 700; white-space: nowrap; }
+  .modal-table td.mt-materia { }
+  .modal-table td.mt-paralelo { white-space: nowrap; }
+
+  .btn-par {
+    background: #f5a623;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 0.3rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-edit {
+    background: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+    cursor: pointer;
+    margin-right: 0.3rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-link {
+    background: #7cb342;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .modal-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid #e8ecf0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn-cerrar {
+    background: #fff;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+    padding: 0.45rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: #333;
+    transition: background 0.15s;
+  }
+  .btn-cerrar:hover { background: #f0f0f0; }
+
+  /* ===== HORARIO ===== */
+  .horario-section {
+    display: none;
+    margin-top: 1.2rem;
+    border-top: 2px solid #e0e0e0;
+    padding-top: 1rem;
+  }
+  .horario-section.visible { display: block; }
+
+  .horario-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .horario-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #333;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-ocultar {
+    background: #1a7ab8;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ocultar:hover { background: #1560a0; }
+
+  .horario-wrap { overflow-x: auto; }
+
+  .horario-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 520px;
+  }
+
+  .horario-table th {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 0.55rem 0.5rem;
+    text-align: center;
+    font-weight: 700;
+    border: 1px solid #0f2540;
+    font-size: 0.75rem;
+  }
+
+  .horario-table td {
+    border: 1px solid #d0d7de;
+    padding: 0.4rem 0.3rem;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 70px;
+    height: 48px;
+    font-size: 0.72rem;
+    color: #333;
+  }
+
+  .horario-table td.hora-col {
+    background: #f5f5f5;
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: #333;
+    white-space: nowrap;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .cell-blue {
+    background: #b3d9f0;
+    border-radius: 3px;
+    padding: 0.2rem;
+    font-weight: 600;
+    color: #1a3a5c;
+    line-height: 1.4;
+  }
+
+  .cell-green {
+    background: #a5d6a7;
+    border: 2px solid #e53935;
+    border-radius: 3px;
+    padding: 0.2rem;
+    font-weight: 600;
+    color: #1b5e20;
+    line-height: 1.4;
+  }
+
+  .cell-orange {
+    background: #ffcc80;
+    border-radius: 3px;
+    padding: 0.2rem;
+    font-weight: 600;
+    color: #7c4a00;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="historial_academico.html">S.S.A.</a>
+  <div class="nav-links">
+    <a href="historial_academico.html">Mis Documentos ▾</a>
+    <a href="https://matriculacion.umsa.bo/matriculacion/authentication/login" target="_blank">Administración Personal ▾</a>
+    <a href="inscripciones.html" style="color:#fff; background:rgba(255,255,255,0.12);">Inscripciones ▾</a>
+    <a href="historial_academico.html">Historial Académico ▾</a>
+  </div>
+  <div class="nav-menu-wrap">
+    <button class="nav-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-dropdown" id="navDropdown">
+      <span class="nav-username">JHOEL COPA MORALES</span>
+      <div class="nav-divider"></div>
+      <a href="https://matriculacion.umsa.bo/matriculacion/authentication/login" target="_blank">Administración Personal</a>
+      <a href="inscripciones.html">Inscripciones</a>
+      <a href="historial_academico.html">Historial Académico</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="info-box">
+    <h2>Administrar Mis Inscripciones</h2>
+    <p>Gestiona <strong>inscripciones</strong> durante su <strong>formación académica</strong> a partir de la implementación del Sistema de Seguimiento Académico en su Carrera, para <strong>ver detalles de su inscripción</strong> presione sobre un registro de la lista desplegada.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nro.</th>
+          <th>Nombre</th>
+          <th>Gestión</th>
+          <th>Periodo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nro">1</td>
+          <td class="nombre" data-sem="PRIMERO 2026">PRIMERO 2026</td>
+          <td class="gestion">2026</td>
+          <td class="periodo">PRIMERO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('PRIMERO 2026')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">2</td>
+          <td class="nombre" data-sem="EX. MESA 2025">EX. MESA 2025</td>
+          <td class="gestion">2025</td>
+          <td class="periodo">EX. MESA</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('EX. MESA 2025')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">3</td>
+          <td class="nombre" data-sem="VERANO 2025">VERANO 2025</td>
+          <td class="gestion">2025</td>
+          <td class="periodo">VERANO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('VERANO 2025')">▶ Ingresar</button>
+            <button class="btn btn-cp">⬇ Obtener CP</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">4</td>
+          <td class="nombre" data-sem="SEGUNDO 2025">SEGUNDO 2025</td>
+          <td class="gestion">2025</td>
+          <td class="periodo">SEGUNDO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('SEGUNDO 2025')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">5</td>
+          <td class="nombre" data-sem="INVIERNO 2025">INVIERNO 2025</td>
+          <td class="gestion">2025</td>
+          <td class="periodo">INVIERNO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('INVIERNO 2025')">▶ Ingresar</button>
+            <button class="btn btn-cp">⬇ Obtener CP</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">6</td>
+          <td class="nombre" data-sem="PRIMERO 2025">PRIMERO 2025</td>
+          <td class="gestion">2025</td>
+          <td class="periodo">PRIMERO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('PRIMERO 2025')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">7</td>
+          <td class="nombre" data-sem="VERANO 2024">VERANO 2024</td>
+          <td class="gestion">2024</td>
+          <td class="periodo">VERANO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('VERANO 2024')">▶ Ingresar</button>
+            <button class="btn btn-cp">⬇ Obtener CP</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">8</td>
+          <td class="nombre" data-sem="SEGUNDO 2024">SEGUNDO 2024</td>
+          <td class="gestion">2024</td>
+          <td class="periodo">SEGUNDO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('SEGUNDO 2024')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">9</td>
+          <td class="nombre" data-sem="INVIERNO 2024">INVIERNO 2024</td>
+          <td class="gestion">2024</td>
+          <td class="periodo">INVIERNO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('INVIERNO 2024')">▶ Ingresar</button>
+            <button class="btn btn-cp">⬇ Obtener CP</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">10</td>
+          <td class="nombre" data-sem="PRIMERO 2024">PRIMERO 2024</td>
+          <td class="gestion">2024</td>
+          <td class="periodo">PRIMERO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('PRIMERO 2024')">▶ Ingresar</button>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="nro">11</td>
+          <td class="nombre" data-sem="SEGUNDO 2023">SEGUNDO 2023</td>
+          <td class="gestion">2023</td>
+          <td class="periodo">SEGUNDO</td>
+          <td class="acciones">
+            <button class="btn btn-ingresar" onclick="openModal('SEGUNDO 2023')">▶ Ingresar</button>
+            <button class="btn btn-cp">⬇ Obtener CP</button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    const d = document.getElementById('navDropdown');
+    d.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const wrap = document.querySelector('.nav-menu-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      document.getElementById('navDropdown').classList.remove('open');
+    }
+  });
+
+  // Materias por semestre (de la página de historial)
+  const semestres = {
+    'PRIMERO 2026': {
+      matricula: '46617-2026', maxMat: 6, inscritas: 5,
+      fechaIni: '20/02/2026', fechaFin: '21/02/2026',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-221', materia: 'CRIPTOGRAFÍA', par: 'Par. A' },
+        { sigla: 'INF-222', materia: 'AUDITORÍA DE SISTEMAS', par: 'Par. B' },
+        { sigla: 'INF-223', materia: 'INGENIERÍA DE SOFTWARE II', par: 'Par. A' },
+        { sigla: 'INF-225', materia: 'INTELIGENCIA ARTIFICIAL', par: 'Par. B' },
+        { sigla: 'INF-226', materia: 'LEGISLACIÓN INFORMÁTICA', par: 'Par. A' },
+      ]
+    },
+    'EX. MESA 2025': {
+      matricula: '45100-2025', maxMat: 3, inscritas: 2,
+      fechaIni: '10/12/2025', fechaFin: '12/12/2025',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-226', materia: 'LEGISLACIÓN INFORMÁTICA', par: 'Par. A' },
+        { sigla: 'INF-215', materia: 'ESTADÍSTICA II', par: 'Par. B' },
+      ]
+    },
+    'VERANO 2025': {
+      matricula: '44800-2025', maxMat: 2, inscritas: 2,
+      fechaIni: '15/01/2025', fechaFin: '16/01/2025',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-211', materia: 'BASE DE DATOS II', par: 'Par. A' },
+        { sigla: 'INF-212', materia: 'REDES DE COMPUTADORAS II', par: 'Par. B' },
+      ]
+    },
+    'SEGUNDO 2025': {
+      matricula: '44500-2025', maxMat: 6, inscritas: 6,
+      fechaIni: '01/08/2025', fechaFin: '02/08/2025',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-221', materia: 'CRIPTOGRAFÍA', par: 'Par. A' },
+        { sigla: 'INF-222', materia: 'AUDITORÍA DE SISTEMAS', par: 'Par. B' },
+        { sigla: 'INF-223', materia: 'INGENIERÍA DE SOFTWARE II', par: 'Par. A' },
+        { sigla: 'INF-224', materia: 'GESTIÓN DE PROYECTOS TI', par: 'Par. C' },
+        { sigla: 'INF-225', materia: 'INTELIGENCIA ARTIFICIAL (REPROBADO)', par: 'Par. B' },
+        { sigla: 'INF-226', materia: 'LEGISLACIÓN INFORMÁTICA', par: 'Par. A' },
+      ]
+    },
+    'INVIERNO 2025': {
+      matricula: '44200-2025', maxMat: 2, inscritas: 2,
+      fechaIni: '01/07/2025', fechaFin: '02/07/2025',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-216', materia: 'MATEMÁTICA DISCRETA', par: 'Par. A' },
+        { sigla: 'INF-215', materia: 'ESTADÍSTICA II', par: 'Par. B' },
+      ]
+    },
+    'PRIMERO 2025': {
+      matricula: '43900-2025', maxMat: 6, inscritas: 6,
+      fechaIni: '03/02/2025', fechaFin: '04/02/2025',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-211', materia: 'BASE DE DATOS II', par: 'Par. A' },
+        { sigla: 'INF-212', materia: 'REDES DE COMPUTADORAS II', par: 'Par. B' },
+        { sigla: 'INF-213', materia: 'SEGURIDAD INFORMÁTICA II', par: 'Par. A' },
+        { sigla: 'INF-214', materia: 'INGENIERÍA DE SOFTWARE I', par: 'Par. C' },
+        { sigla: 'INF-215', materia: 'ESTADÍSTICA II', par: 'Par. B' },
+        { sigla: 'INF-216', materia: 'MATEMÁTICA DISCRETA', par: 'Par. A' },
+      ]
+    },
+    'VERANO 2024': {
+      matricula: '43100-2024', maxMat: 2, inscritas: 2,
+      fechaIni: '15/01/2024', fechaFin: '16/01/2024',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-124', materia: 'ÁLGEBRA LINEAL', par: 'Par. A' },
+        { sigla: 'INF-135', materia: 'ESTADÍSTICA I', par: 'Par. B' },
+      ]
+    },
+    'SEGUNDO 2024': {
+      matricula: '42800-2024', maxMat: 6, inscritas: 6,
+      fechaIni: '01/08/2024', fechaFin: '02/08/2024',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-121', materia: 'PROGRAMACIÓN II', par: 'Par. B' },
+        { sigla: 'INF-122', materia: 'ESTRUCTURAS DE DATOS', par: 'Par. A' },
+        { sigla: 'INF-123', materia: 'PROGRAMACIÓN WEB II', par: 'Par. B' },
+        { sigla: 'INF-124', materia: 'ÁLGEBRA LINEAL', par: 'Par. A' },
+        { sigla: 'INF-125', materia: 'CÁLCULO II', par: 'Par. C' },
+        { sigla: 'INF-126', materia: 'FÍSICA II', par: 'Par. B' },
+      ]
+    },
+    'INVIERNO 2024': {
+      matricula: '42500-2024', maxMat: 2, inscritas: 1,
+      fechaIni: '01/07/2024', fechaFin: '02/07/2024',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-131', materia: 'BASE DE DATOS I', par: 'Par. A' },
+      ]
+    },
+    'PRIMERO 2024': {
+      matricula: '42200-2024', maxMat: 6, inscritas: 6,
+      fechaIni: '03/02/2024', fechaFin: '04/02/2024',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-121', materia: 'PROGRAMACIÓN II', par: 'Par. A' },
+        { sigla: 'INF-122', materia: 'ESTRUCTURAS DE DATOS', par: 'Par. B' },
+        { sigla: 'INF-123', materia: 'PROGRAMACIÓN WEB II', par: 'Par. A' },
+        { sigla: 'INF-124', materia: 'ÁLGEBRA LINEAL', par: 'Par. C' },
+        { sigla: 'INF-125', materia: 'CÁLCULO II', par: 'Par. B' },
+        { sigla: 'INF-126', materia: 'FÍSICA II', par: 'Par. A' },
+      ]
+    },
+    'SEGUNDO 2023': {
+      matricula: '41500-2023', maxMat: 6, inscritas: 6,
+      fechaIni: '20/02/2023', fechaFin: '21/02/2023',
+      horaIni: '08:00:00', horaFin: '12:00:00',
+      materias: [
+        { sigla: 'INF-111', materia: 'PROGRAMACIÓN I', par: 'Par. D' },
+        { sigla: 'INF-112', materia: 'FUNDAMENTOS DIGITALES', par: 'Par. C' },
+        { sigla: 'INF-113', materia: 'PROGRAMACIÓN WEB I', par: 'Par. D' },
+        { sigla: 'INF-114', materia: 'ÁLGEBRA', par: 'Par. A' },
+        { sigla: 'INF-115', materia: 'CÁLCULO I', par: 'Par. C' },
+        { sigla: 'INF-116', materia: 'FÍSICA', par: 'Par. E' },
+      ]
+    },
+  };
+
+  function openModal(nombre) {
+    const data = semestres[nombre];
+    if (!data) return;
+
+    document.getElementById('modalTitle').textContent = 'Realizar Inscripción';
+    document.getElementById('modalMatricula').textContent = 'Matrícula Nro. ' + data.matricula;
+    document.getElementById('modalMaxMat').textContent = 'Max. Materias a Insc: ' + data.maxMat;
+    document.getElementById('modalInscritas').textContent = 'Inscrito a ' + data.inscritas + ' Materias.';
+    document.getElementById('modalFecha').innerHTML =
+      '<span class="fecha-label">FECHA :</span> <span class="fecha-val-red">' + data.fechaIni + '</span> a <span class="fecha-val-red">' + data.fechaFin + '</span>';
+    document.getElementById('modalHora').innerHTML =
+      '<span class="hora-label">HORA :</span> <span class="hora-val-red">' + data.horaIni + '</span> a <span class="hora-val-red">' + data.horaFin + '</span>';
+
+    const tbody = document.getElementById('modalTbody');
+    tbody.innerHTML = '';
+    data.materias.forEach((m, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td class="mt-num">${i+1}</td>
+          <td class="mt-sigla">${m.sigla}</td>
+          <td class="mt-materia">${m.materia}</td>
+          <td class="mt-paralelo">
+            <button class="btn-par">✔ ${m.par}</button>
+          </td>
+        </tr>`;
+    });
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('horarioSection').classList.remove('visible');
+    document.getElementById('horarioWrap').innerHTML = buildHorario(data.materias, nombre);
+  }
+
+  function toggleHorario() {
+    const h = document.getElementById('horarioSection');
+    h.classList.toggle('visible');
+  }
+
+  // Color palette for cells
+  const cellColors = ['cell-blue','cell-green','cell-orange','cell-purple'];
+  const colorList = ['cell-blue','cell-orange','cell-green'];
+
+  // Fixed schedule slots per materia index
+  // Each materia gets assigned days + hours based on its position
+  const schedulePatterns = [
+    { days: [0,2], hours: ['08:00-08:59','09:00-09:59','10:00-10:59'] },
+    { days: [1,3], hours: ['08:00-08:59','09:00-09:59','10:00-10:59'] },
+    { days: [0,2], hours: ['11:00-11:59','12:00-12:59','13:00-13:59'] },
+    { days: [1,3], hours: ['11:00-11:59','12:00-12:59','13:00-13:59'] },
+    { days: [0,2], hours: ['14:00-14:59','15:00-15:59'] },
+    { days: [1,3], hours: ['14:00-14:59','15:00-15:59'] },
+    { days: [4,5], hours: ['08:00-08:59','09:00-09:59','10:00-10:59'] },
+  ];
+
+  // Patrones especiales para PRIMERO 2026
+  const schedulePatterns2026 = [
+    { days: [0,2], hours: ['10:00-10:59','11:00-11:59'] },
+    { days: [1,3], hours: ['14:00-14:59','15:00-15:59'] },
+    { days: [0,2], hours: ['14:00-14:59','15:00-15:59'] },
+    { days: [1,3], hours: ['12:00-12:59','13:00-13:59'] },
+    { days: [4],   hours: ['14:00-14:59','15:00-15:59'] },
+  ];
+
+  const allHours = [
+    '07:00-07:59','08:00-08:59','09:00-09:59','10:00-10:59',
+    '11:00-11:59','12:00-12:59','13:00-13:59',
+    '14:00-14:59','15:00-15:59','16:00-16:59'
+  ];
+  const days = ['LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO'];
+
+  function buildHorario(materias, semestre) {
+    const patterns = semestre === 'PRIMERO 2026' ? schedulePatterns2026 : schedulePatterns;
+    // Build a grid: hours x days
+    // grid[hour][day] = array of {sigla, par, colorClass}
+    const grid = {};
+    allHours.forEach(h => { grid[h] = {0:'',1:'',2:'',3:'',4:'',5:''}; });
+
+    materias.forEach((mat, idx) => {
+      const pattern = patterns[idx % patterns.length];
+      const color = colorList[idx % colorList.length];
+      const cell = `<div class="${color}">${mat.sigla}<br>${mat.par.replace('Par. ','Par.')}</div>`;
+      pattern.days.forEach(d => {
+        pattern.hours.forEach(h => {
+          if (grid[h]) {
+            grid[h][d] = grid[h][d] ? grid[h][d] + cell : cell;
+          }
+        });
+      });
+    });
+
+    // Only show hours that have content
+    const usedHours = allHours.filter(h => Object.values(grid[h]).some(v => v !== ''));
+
+    let html = `<table class="horario-table"><thead><tr><th>HORAS</th>`;
+    days.forEach(d => html += `<th>${d}</th>`);
+    html += `</tr></thead><tbody>`;
+
+    usedHours.forEach(h => {
+      html += `<tr><td class="hora-col">${h}</td>`;
+      for (let d = 0; d < 6; d++) {
+        html += `<td>${grid[h][d]}</td>`;
+      }
+      html += `</tr>`;
+    });
+
+    html += `</tbody></table>`;
+    return html;
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('horarioSection').classList.remove('visible');
+  }
+
+  // Close on overlay click
+  document.getElementById && window.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  });
+</script>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Realizar Inscripción</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-alert">USTED ESTA FUERA DEL RANGO PERMITIDO DE INSCRIPCION</div>
+      <div class="modal-info">
+        <div class="modal-info-row">
+          <span>🎫 <span id="modalMatricula"></span></span>
+          <div class="modal-actions" style="margin:0">
+            <button class="btn btn-ingresar" style="background:#ffcc80; color:#7c4a00;" onclick="toggleHorario()">▶ Ver Horario</button>
+          </div>
+        </div>
+        <div>🖥 <span id="modalMaxMat" class="mat-nro"></span></div>
+        <div>🔔 <span id="modalInscritas"></span></div>
+        <div id="modalFecha"></div>
+        <div id="modalHora"></div>
+      </div>
+      <div class="modal-table-wrap">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sigla</th>
+              <th>Materia</th>
+              <th>Ver Paralelos</th>
+            </tr>
+          </thead>
+          <tbody id="modalTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- HORARIO -->
+      <div class="horario-section" id="horarioSection">
+        <div class="horario-title-row">
+          <span class="horario-title">HORARIO INSCRIPCION ESTUDIANTE</span>
+          <button class="btn-ocultar" onclick="toggleHorario()">✕ Ocultar Horario</button>
+        </div>
+        <div class="horario-wrap" id="horarioWrap"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cerrar" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
